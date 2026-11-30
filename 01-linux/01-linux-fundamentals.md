@@ -190,3 +190,81 @@ I also learned how the Linux kernel interacts with hardware and manages system r
 - [Linux Journey](https://labex.io/pt/linuxjourney)
 - [GNU Bash Manual](https://www.gnu.org/software/bash/manual/)
 - [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/)
+
+## 10. Linux Architecture
+
+A Linux system can be divided into three main components:
+
+- **Hardware:** Physical components such as CPU, memory and storage devices.
+- **Linux Kernel:** The core of the operating system. It manages hardware resources and facilitates communication between hardware and software.
+- **User Space:** The environment where users interact with the system through applications and command-line interfaces.
+
+## 11. Linux Distributions
+
+A Linux distribution combines the Linux kernel with system utilities, package managers, applications and configuration tools.
+
+Different distributions have different goals, release models and package management systems.
+
+Examples:
+
+| Distribution | Package Manager | Package Format |
+|---|---|---|
+| Debian | APT | DEB |
+| Ubuntu | APT | DEB |
+| Red Hat Enterprise Linux | DNF | RPM |
+| Fedora | DNF | RPM |
+| Arch Linux | Pacman | PKG |
+| openSUSE | Zypper | RPM |
+
+Linux distributions can be designed for different purposes, such as servers, desktop environments, enterprise infrastructure and security testing.
+
+## 12. User Identification
+
+Linux identifies users through numerical IDs and organizes them into groups to manage permissions and access to system resources.
+
+### whoami
+
+Displays the username of the current effective user.
+
+```bash
+whoami
+```
+
+### id
+
+Displays the current user's UID, primary GID and group memberships.
+
+```bash
+id
+```
+
+Example output:
+
+```text
+uid=1000(robert) gid=1000(robert) groups=1000(robert),27(sudo)
+```
+
+### id root
+
+Displays identification information for the root user.
+
+```bash
+id root
+```
+
+The root user has UID 0 and is the system's superuser.
+
+### id -un
+
+Displays only the current effective username.
+
+```bash
+id -un
+```
+
+### Key Concepts
+
+- **UID:** User ID, a numerical identifier assigned to a user.
+- **GID:** Group ID, identifying a group.
+- **Groups:** Collections of users used to manage permissions.
+- **Root:** The superuser account, identified by UID 0.
