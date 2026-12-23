@@ -222,3 +222,104 @@ Be careful: deleting an account and its home directory can permanently remove us
 - [Linux Journey](https://labex.io/pt/linuxjourney)
 - [Ubuntu Server Documentation](https://ubuntu.com/server/docs/)
 - [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/)
+
+
+
+## Practical Challenge: Joker's Trick
+
+### Objective
+
+Practice creating, modifying and deleting Linux user accounts with different configurations.
+
+### 1. Creating User Accounts
+
+Create a user with a home directory:
+
+```bash
+sudo useradd -m joker
+```
+
+Create another user with a custom home directory:
+
+```bash
+sudo useradd -m -d /home/gotham batman
+```
+
+Verify:
+
+```bash
+grep -w joker /etc/passwd
+grep -w batman /etc/passwd
+```
+
+### 2. Managing User Passwords
+
+Set passwords:
+
+```bash
+sudo passwd joker
+sudo passwd batman
+```
+
+Check password status:
+
+```bash
+sudo passwd -S joker
+sudo passwd -S batman
+```
+
+The status `P` indicates that the account has a usable password.
+
+### 3. Modifying User Accounts
+
+Change Joker's home directory:
+
+```bash
+sudo usermod -d /home/arkham joker
+```
+
+Change Batman's default shell:
+
+```bash
+sudo usermod -s /bin/bash batman
+```
+
+Verify:
+
+```bash
+grep -w joker /etc/passwd
+grep -w batman /etc/passwd
+```
+
+### 4. Deleting User Accounts
+
+Delete Joker without removing the home directory:
+
+```bash
+sudo userdel joker
+```
+
+Delete Batman and their home directory:
+
+```bash
+sudo userdel -r batman
+```
+
+Verify:
+
+```bash
+grep -w joker /etc/passwd
+grep -w batman /etc/passwd
+ls -ld /home/gotham
+```
+
+### 5. Key Concepts Practiced
+
+- Creating users with `useradd -m`.
+- Assigning custom home directories with `-d`.
+- Setting passwords with `passwd`.
+- Checking password status with `passwd -S`.
+- Modifying account properties with `usermod`.
+- Changing the default shell.
+- Deleting users with and without removing home directories.
+- Understanding UID and GID assignments.
